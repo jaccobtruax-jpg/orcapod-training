@@ -209,6 +209,10 @@ body {
         </table>
         <h3>The worker</h3>
         <p>Each harness runs on its own isolated worker. Access is a signed, expiring link. When a harness proves an issue is real, hand the fix to a coding agent on the same plan, and it opens the pull request. Attack and defense share one workspace, one wallet, one set of models.</p>
+        <h3>Which harness first</h3>
+        <p>Web applications: Strix, which pairs every finding with a proof of concept, or RedAmon (101 of 104 on the XBOW web benchmark). CTF work: PentestGPT or Cairn. Your own agent driving a toolbox: HexStrike AI's 150+ tools over MCP. Bug bounty: Strix and RedAmon both describe bounty workflows, and BugTraceAI covers ten web vulnerability classes including SQL injection, XSS, SSRF, and IDOR, with browser validation of each finding. Several harnesses are multi-agent themselves: PentAGI, PentestAgent, and Strix run teams of agents inside one worker.</p>
+        <h3>The XBOW benchmark, read correctly</h3>
+        <p>XBOW is a set of 104 web-security challenges, each with a flag to capture. RedAmon reports 101 of 104 solved fully black-box, PentestGPT 90 of 104 in a December 2025 experiment. Both results are self-reported by the projects with different dates and setups, and the page says it is not a head-to-head ranking. Quote them as the project's figures, never as our benchmark.</p>
     </div>
 </div>
 
@@ -237,19 +241,25 @@ body {
 <div class="section" id="pricing">
     <div class="card">
         <h2>Pricing and billing</h2>
-        <p>From $500 a month. Plans state their model allowance, their harnesses, and how many workers run at once; plan cards on the live page are the source of truth, quote them live.</p>
+        <p>Three tiers, each a fixed monthly price with a model allowance inside it. Plan cards on the live page are the source of truth; quote them live.</p>
+        <table>
+            <tr><th>Plan</th><th>Price</th><th>Model usage included</th><th>Attack harnesses</th><th>Workers at once</th></tr>
+            <tr><td>OrcaPod Cyber 500</td><td>$500/mo</td><td>$750 a month, 1.5x the price ($250 per 5-hour window, $500 per week)</td><td>3: OrcaCyber, ARTEX, Strix</td><td>1</td></tr>
+            <tr><td>OrcaPod Cyber 1500 Max</td><td>$1,500/mo</td><td>$2,500 a month, 1.7x the price ($800 / $1,500 windows)</td><td>6: ARTEX, CyberStrikeAI, HexStrike AI, PentAGI, Strix and more</td><td>3</td></tr>
+            <tr><td>OrcaPod Cyber 2500 Ultra</td><td>$2,500/mo</td><td>$5,000 a month, 2x the price ($2,000 / $3,000 windows)</td><td>Every attack harness, new ones included</td><td>6</td></tr>
+        </table>
+        <p>All three include every cyber and abliterated model, new models included, with early access to new models on the upper two tiers. A model-only plan serves the tools you run yourself, without hosted workers. Model usage and machine-hours are separate allowances, and usage is not unlimited: plans have defined allowances, request ceilings where stated, and separate machine-hour and concurrency limits.</p>
+        <h3>Billing rules</h3>
         <table>
             <tr><th>Rule</th><th>How it works</th></tr>
             <tr><td>Agent-hours</td><td>Use is measured in agent-hours across three windows: every 5 hours, every week, every month. Effective usage varies with model selection.</td></tr>
             <tr><td>Price lock</td><td>The subscription price stays fixed for 12 months after the first full-price payment.</td></tr>
             <tr><td>Overflow</td><td>Requests continue through the wallet after a plan limit is reached, billed at published prices with no markup.</td></tr>
             <tr><td>Hard limits</td><td>Overflow can be disabled, so requests pause until the allowance resets.</td></tr>
-            <tr><td>Cyber plan</td><td>$500 a month includes the cyber and abliterated model catalog, subject to business verification.</td></tr>
-            <tr><td>Value</td><td>Up to 2x subscription value in monthly model usage, and unlimited sandbox usage.</td></tr>
             <tr><td>Payloads</td><td>Plan-funded requests are exempt from payload capture by default unless a workspace admin enables request details.</td></tr>
         </table>
         <h3>Cost conversation</h3>
-        <p>"You are not paying per token on the plan; you are paying per month for a contained workshop. The price is locked for a year, and when you exceed the allowance it flows to your wallet at published prices, no markup. That is the zero-markup story applied to offensive work."</p>
+        <p>"You are not paying per token on the plan; you are paying per month for a contained workshop, and the model allowance inside the plan is worth more than the price. The price is locked for a year, and when you exceed the allowance it flows to your wallet at published prices, no markup. That is the zero-markup story applied to offensive work."</p>
     </div>
 </div>
 
@@ -264,7 +274,9 @@ body {
             <li><strong>Authorized engagements only.</strong> Offensive work happens inside live, authorized engagements with written scope. The operator remains responsible for authorization, target scope, rate limits, and evidence handling.</li>
             <li><strong>Fixed safety floor.</strong> Refusals relax for authorized security work; the floor cannot be turned off.</li>
             <li><strong>Privacy.</strong> No training by OrcaRouter. Zero data retention on supported routes, when enabled.</li>
-            <li><strong>Controls.</strong> Start and stop workers, expiring links for temporary access, deletion controls for worker data.</li>
+            <li><strong>Controls.</strong> Start and stop workers, expiring links for temporary access, deletion controls for worker data. Stopping a worker does not delete its files; they persist until you use the deletion controls.</li>
+            <li><strong>Scope is the buyer's job.</strong> The domain check before the first worker is a floor, not the whole authorization. Only systems you are authorized to test: your own, a client's under signed engagement, a bug bounty program's published scope, or a deliberately vulnerable lab.</li>
+            <li><strong>CI works through the API.</strong> Cyber models serve over an OpenAI-compatible endpoint, so a CI job calls them with a workspace key on your own runners. Hosted workers are for interactive and task work.</li>
         </ul>
         <h3>Honest limits, know them before the prospect does</h3>
         <p>Hosted execution keeps the agent off the local filesystem, but uploaded credentials, target data, and tool output enter the OrcaRouter environment. The scrutiny list buyers will ask: isolation mechanism, outbound and egress restrictions, how credentials are injected and revoked, when worker disks and logs are deleted, how agent images are reviewed and signed, which regions and compliance controls apply. Answer with the live page and docs, and if the detail is not published, say so. A hosted worker contains execution; it does not change the legal boundary of an assessment.</p>
