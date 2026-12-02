@@ -204,13 +204,14 @@ body {
             <tr><td>CyberStrike</td><td>Shipped as an npm package</td></tr>
             <tr><td>hackingBuddyGPT</td><td>Every claimed privilege escalation is checked, not trusted</td></tr>
             <tr><td>PentestAgent</td><td>Crew mode: an orchestrator with specialized workers</td></tr>
-            <tr><td>OrcaCyber, ARTEX, AutoPentester, BugTraceAI, CyberStrikeAI, MAPTA, Strix, VulnBot</td><td>The rest of the pentest catalog</td></tr>
+            <tr><td>OrcaCyber</td><td>OrcaRouter's own harness: the agent that runs the CyberGym evals, drives any cyber model from your plan, red and blue work in one worker. 98%+ on CyberGym pass@1, our number.</td></tr>
+            <tr><td>ARTEX, AutoPentester, BugTraceAI, CyberStrikeAI, MAPTA, Strix, VulnBot</td><td>The rest of the pentest catalog</td></tr>
             <tr><td>Aider, Claude Code, Codex, Gemini CLI, Goose, Hermes, OpenCode</td><td>Coding harnesses, same plan, same workers</td></tr>
         </table>
         <h3>The worker</h3>
         <p>Each harness runs on its own isolated worker. Access is a signed, expiring link. When a harness proves an issue is real, hand the fix to a coding agent on the same plan, and it opens the pull request. Attack and defense share one workspace, one wallet, one set of models.</p>
         <h3>Which harness first</h3>
-        <p>Web applications: Strix, which pairs every finding with a proof of concept, or RedAmon (101 of 104 on the XBOW web benchmark). CTF work: PentestGPT or Cairn. Your own agent driving a toolbox: HexStrike AI's 150+ tools over MCP. Bug bounty: Strix and RedAmon both describe bounty workflows, and BugTraceAI covers ten web vulnerability classes including SQL injection, XSS, SSRF, and IDOR, with browser validation of each finding. Several harnesses are multi-agent themselves: PentAGI, PentestAgent, and Strix run teams of agents inside one worker.</p>
+        <p>The OrcaCyber harness is the default for red and blue work in one worker: point it at Zero or Ultra from your plan for vulnerability research and reproduction, exploit validation, or whole-repo scanning, and it is the agent behind the CyberGym number. For web applications: Strix, which pairs every finding with a proof of concept, or RedAmon (101 of 104 on the XBOW web benchmark). CTF work: PentestGPT or Cairn. Your own agent driving a toolbox: HexStrike AI's 150+ tools over MCP. Bug bounty: Strix and RedAmon both describe bounty workflows, and BugTraceAI covers ten web vulnerability classes including SQL injection, XSS, SSRF, and IDOR, with browser validation of each finding. Several harnesses are multi-agent themselves: PentAGI, PentestAgent, and Strix run teams of agents inside one worker.</p>
         <h3>The XBOW benchmark, read correctly</h3>
         <p>XBOW is a set of 104 web-security challenges, each with a flag to capture. RedAmon reports 101 of 104 solved fully black-box, PentestGPT 90 of 104 in a December 2025 experiment. Both results are self-reported by the projects with different dates and setups, and the page says it is not a head-to-head ranking. Quote them as the project's figures, never as our benchmark.</p>
     </div>
