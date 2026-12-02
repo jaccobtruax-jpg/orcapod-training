@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrcaPod Enablement: Sandboxed AI Pentesting</title>
+<style>
+:root {
+    --bg: #ffffff;
+    --text: #000000;
+    --muted: #666666;
+    --border: #e5e5e5;
+    --gray: #f7f7f7;
+    --warn-bg: #fff7e6;
+    --warn-border: #e6a700;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+}
+.nav {
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 100;
+    flex-wrap: wrap;
+}
+.nav-brand {
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    margin-right: auto;
+}
+.nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+.nav a:hover { color: var(--text); background: var(--gray); }
+.nav a.active { color: var(--text); background: var(--gray); font-weight: 700; }
+.container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+.hero { margin-bottom: 40px; }
+.hero h1 {
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 14px;
+}
+.hero p { font-size: 17px; color: var(--muted); max-width: 680px; }
+.badge { display: inline-block; padding: 4px 10px; background: var(--text); color: #fff; font-size: 11px; font-weight: 800; border-radius: 4px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge.warn { background: var(--warn-border); }
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 40px;
+}
+.stat { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: var(--gray); }
+.stat .num { font-size: 24px; font-weight: 900; letter-spacing: -1px; }
+.stat .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+.section { display: none; animation: fadeIn 0.3s ease-in; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    background: var(--bg);
+}
+.card h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px; }
+.card h3 { font-size: 16px; font-weight: 700; margin: 22px 0 8px; }
+.card p { font-size: 16px; margin-bottom: 10px; }
+.card ul { margin: 8px 0 8px 20px; font-size: 16px; }
+.card li { margin-bottom: 8px; }
+.card table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+.card th { text-align: left; font-weight: 700; border-bottom: 2px solid var(--text); padding: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.card td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.quote {
+    border-left: 3px solid var(--text);
+    padding: 4px 0 4px 16px;
+    margin: 14px 0;
+    font-size: 16px;
+}
+.pitchbox {
+    border: 2px solid var(--text);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    background: var(--gray);
+    font-size: 17px;
+    line-height: 1.6;
+}
+.pitchbox b { font-weight: 800; }
+.quiz label { display: block; padding: 6px 0; font-size: 15px; cursor: pointer; }
+.quiz .q { margin-bottom: 18px; }
+.quiz .q p { font-weight: 700; margin-bottom: 4px; }
+.score { font-weight: 800; margin-top: 10px; }
+@media (max-width: 640px) {
+    .hero h1 { font-size: 30px; }
+    .nav { gap: 4px; }
+    .nav a { padding: 6px 8px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="nav-brand">OrcaPod Enablement</div>
+    <a href="#" onclick="showTopTab('pitch'); return false;" id="nav-pitch">Pitch</a>
+    <a href="#" onclick="showTopTab('what'); return false;" id="nav-what">What it is</a>
+    <a href="#" onclick="showTopTab('harnesses'); return false;" id="nav-harnesses">Harnesses</a>
+    <a href="#" onclick="showTopTab('models'); return false;" id="nav-models">Models</a>
+    <a href="#" onclick="showTopTab('pricing'); return false;" id="nav-pricing">Pricing</a>
+    <a href="#" onclick="showTopTab('access'); return false;" id="nav-access">Access &amp; safety</a>
+    <a href="#" onclick="showTopTab('sell'); return false;" id="nav-sell">Who to sell to</a>
+    <a href="#" onclick="showTopTab('objections'); return false;" id="nav-objections">Objections &amp; demo</a>
+    <a href="#" onclick="showTopTab('quiz'); return false;" id="nav-quiz">Quiz</a>
+    <a href="#" onclick="showTopTab('sources'); return false;" id="nav-sources">Sources</a>
+</nav>
+
+<div class="container">
+
+<div class="hero">
+    <span class="badge">Internal &middot; OrcaPod launch &middot; Dec 2, 2026</span>
+    <h1>OrcaPod: sandboxed AI pentesting</h1>
+    <p>Everything a rep needs to pitch, demo, and qualify OrcaPod. Every number traces to the launch post, the live pod page, or the coverage in Sources. The docs page still says "coming soon"; quote the live page.</p>
+</div>
+
+<div class="stats">
+    <div class="stat"><div class="num">23</div><div class="label">Hosted agents</div></div>
+    <div class="stat"><div class="num">15</div><div class="label">Cyber models</div></div>
+    <div class="stat"><div class="num">$500</div><div class="label">Per month, from</div></div>
+    <div class="stat"><div class="num">12 mo</div><div class="label">Price lock</div></div>
+    <div class="stat"><div class="num">0%</div><div class="label">Markup overflow</div></div>
+    <div class="stat"><div class="num">97.1%</div><div class="label">RedAmon XBOW (their figure)</div></div>
+</div>
+
+<!-- PITCH -->
+<div class="section active" id="pitch">
+    <div class="card">
+        <h2>The 30-second pitch</h2>
+        <div class="pitchbox">
+            <p><b>Offensive security agents are powerful and dangerous to run locally.</b> One compromised package inherits everything on your machine: credentials, source, network access. ARTEX and CyberStrikeAI got taken down, and backdoors have shown up in open-source offensive security tooling. That is the risk.</p>
+            <p><b>OrcaPod runs those agents in isolated cloud workers instead.</b> 23 hosted harnesses for pentesting and red teaming, 15 cyber models, zero local setup, verified-domain scope, authorized engagements only. You launch a harness, get a signed expiring link, and stop the worker when you are done. From $500 a month, price locked 12 months, overflow billed at published prices with no markup.</p>
+        </div>
+        <p class="quote">"Open source doesn't mean safe. Self-hosted doesn't mean secure. Sandboxing should be the default, not an afterthought."</p>
+    </div>
+    <div class="card">
+        <h2>Why this exists</h2>
+        <ul>
+            <li>Offsec agents run with broad network access and sensitive credentials. A compromised package inherits the privileges of the process that loads it, a direct path into the operator's environment.</li>
+            <li>In our own production test, ARTEX retrieved /.env and /.git/config within five minutes; both requests returned HTTP 200, and the exposed content included credentials.</li>
+            <li>Reducing supply-chain risk is the story, not the feature list. The sandbox is the product.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- WHAT IT IS -->
+<div class="section" id="what">
+    <div class="card">
+        <h2>What OrcaPod is</h2>
+        <p>A subscription that runs offensive-security agents and specialized cyber models inside sandboxed cloud workers. Use hosted tools, connect your own, start and stop workers, share access through expiring links.</p>
+        <ul>
+            <li><strong>Isolated cloud execution.</strong> Each harness runs on its own worker, in a browser terminal, browser VS Code, or its own web UI.</li>
+            <li><strong>No direct access to local files or credentials.</strong> The agent process stays off the laptop.</li>
+            <li><strong>Zero installation.</strong> No dependency chains, no local setup, no supply-chain surface on your machine.</li>
+            <li><strong>Continuous, authorized testing.</strong> Workers start only for a workspace that has verified a domain it owns.</li>
+            <li><strong>Files persist across stops.</strong> Running processes stop, files stay, and deletion controls remove the worker's data when you want it gone.</li>
+            <li><strong>No training by OrcaRouter.</strong> Zero data retention on supported routes, when enabled.</li>
+        </ul>
+        <h3>Where it fits in the stack</h3>
+        <p>The umbrella: Zero is the red-team model, the gateway is the blue-team control plane. OrcaPod is the red-team workshop: hosted harnesses plus cyber models on the same plan. Orca Shield is the defensive side, catching agents that attack your site. One account, one wallet, offense and defense.</p>
+    </div>
+</div>
+
+<!-- HARNESSES -->
+<div class="section" id="harnesses">
+    <div class="card">
+        <h2>The harnesses</h2>
+        <p>16 hosted pentesting and red team harnesses, plus 7 coding harnesses, 23 agents in total. The figure under each harness is that project's own, not our claim; say "per the project's README" when you quote one.</p>
+        <table>
+            <tr><th>Harness</th><th>What it is</th></tr>
+            <tr><td>RedAmon</td><td>97.1% on the XBOW web benchmark, 101 of 104, fully black-box (per its README)</td></tr>
+            <tr><td>Cairn</td><td>54/54 problems solved at the Tencent Cloud Hackathon AI penetration-testing challenge</td></tr>
+            <tr><td>PentestGPT</td><td>86.5% on the XBOW validation suite, 90 of 104 (December 2025, historical)</td></tr>
+            <tr><td>HexStrike AI</td><td>150+ security tools exposed over MCP</td></tr>
+            <tr><td>PentAGI</td><td>20+ pentesting tools it drives through function calling</td></tr>
+            <tr><td>CyberStrike</td><td>Shipped as an npm package</td></tr>
+            <tr><td>hackingBuddyGPT</td><td>Every claimed privilege escalation is checked, not trusted</td></tr>
+            <tr><td>PentestAgent</td><td>Crew mode: an orchestrator with specialized workers</td></tr>
+            <tr><td>OrcaCyber, ARTEX, AutoPentester, BugTraceAI, CyberStrikeAI, MAPTA, Strix, VulnBot</td><td>The rest of the pentest catalog</td></tr>
+            <tr><td>Aider, Claude Code, Codex, Gemini CLI, Goose, Hermes, OpenCode</td><td>Coding harnesses, same plan, same workers</td></tr>
+        </table>
+        <h3>The worker</h3>
+        <p>Each harness runs on its own isolated worker. Access is a signed, expiring link. When a harness proves an issue is real, hand the fix to a coding agent on the same plan, and it opens the pull request. Attack and defense share one workspace, one wallet, one set of models.</p>
+    </div>
+</div>
+
+<!-- MODELS -->
+<div class="section" id="models">
+    <div class="card">
+        <h2>The models</h2>
+        <p>15 cyber and abliterated models on every plan. The catalog centers on open-weight systems whose refusal behavior has been reduced for authorized security work. The safety floor stays on; access is gated, and the gate is the trust story.</p>
+        <table>
+            <tr><th>Model</th><th>Line</th></tr>
+            <tr><td>OrcaCyber Zero 1.0, Zero 1.5</td><td>The flagship P0/P1 line</td></tr>
+            <tr><td>OrcaCyber Ultra 1.0</td><td>Whole-repo security scanning</td></tr>
+            <tr><td>OrcaCyber Flash 1.0, K3.1 Pro</td><td>Cheap and mid tiers</td></tr>
+            <tr><td>GLM 5.3, GLM 5.3 Flash</td><td>1M context, 128K output, thinking and non-thinking modes, native function calling, structured JSON</td></tr>
+            <tr><td>Hy4, Hy4 Flash</td><td>Abliterated line</td></tr>
+            <tr><td>MiMo Flash, MiniMax M3.1 Flash, Qwen3.8 Flash Next, Inkling 2 Mini, Ling 3.2 Flash, Step 5 Preview</td><td>Specialized open-weight cyber models</td></tr>
+        </table>
+        <h3>Talk track</h3>
+        <p>"You are not limited to one vendor's refusal behavior. The cyber catalog is on every plan, priced per month instead of per token, and every model works inside any harness on the pod."</p>
+        <h3>Claim hygiene</h3>
+        <p>"Uncensored" and "abliterated" mean refusal behavior reduced for authorized security research, not an unrestricted model. Never describe the catalog as fully unrestricted; the fixed safety floor cannot be turned off, and offensive work stays inside authorized engagements.</p>
+    </div>
+</div>
+
+<!-- PRICING -->
+<div class="section" id="pricing">
+    <div class="card">
+        <h2>Pricing and billing</h2>
+        <p>From $500 a month. Plans state their model allowance, their harnesses, and how many workers run at once; plan cards on the live page are the source of truth, quote them live.</p>
+        <table>
+            <tr><th>Rule</th><th>How it works</th></tr>
+            <tr><td>Agent-hours</td><td>Use is measured in agent-hours across three windows: every 5 hours, every week, every month. Effective usage varies with model selection.</td></tr>
+            <tr><td>Price lock</td><td>The subscription price stays fixed for 12 months after the first full-price payment.</td></tr>
+            <tr><td>Overflow</td><td>Requests continue through the wallet after a plan limit is reached, billed at published prices with no markup.</td></tr>
+            <tr><td>Hard limits</td><td>Overflow can be disabled, so requests pause until the allowance resets.</td></tr>
+            <tr><td>Cyber plan</td><td>$500 a month includes the cyber and abliterated model catalog, subject to business verification.</td></tr>
+            <tr><td>Value</td><td>Up to 2x subscription value in monthly model usage, and unlimited sandbox usage.</td></tr>
+            <tr><td>Payloads</td><td>Plan-funded requests are exempt from payload capture by default unless a workspace admin enables request details.</td></tr>
+        </table>
+        <h3>Cost conversation</h3>
+        <p>"You are not paying per token on the plan; you are paying per month for a contained workshop. The price is locked for a year, and when you exceed the allowance it flows to your wallet at published prices, no markup. That is the zero-markup story applied to offensive work."</p>
+    </div>
+</div>
+
+<!-- ACCESS -->
+<div class="section" id="access">
+    <div class="card">
+        <h2>Access and safety</h2>
+        <p>For authorized security work. The gate is the feature, and it is the same ladder as the rest of the cyber line.</p>
+        <ul>
+            <li><strong>Business verification.</strong> Cyber models and offensive workers require the Security Research tier: registered company, domain claim, clean sanctions screen.</li>
+            <li><strong>Verified-domain scope.</strong> Offensive workers start only for a workspace that has proven it owns a domain. The worker waits for proof that the target is yours.</li>
+            <li><strong>Authorized engagements only.</strong> Offensive work happens inside live, authorized engagements with written scope. The operator remains responsible for authorization, target scope, rate limits, and evidence handling.</li>
+            <li><strong>Fixed safety floor.</strong> Refusals relax for authorized security work; the floor cannot be turned off.</li>
+            <li><strong>Privacy.</strong> No training by OrcaRouter. Zero data retention on supported routes, when enabled.</li>
+            <li><strong>Controls.</strong> Start and stop workers, expiring links for temporary access, deletion controls for worker data.</li>
+        </ul>
+        <h3>Honest limits, know them before the prospect does</h3>
+        <p>Hosted execution keeps the agent off the local filesystem, but uploaded credentials, target data, and tool output enter the OrcaRouter environment. The scrutiny list buyers will ask: isolation mechanism, outbound and egress restrictions, how credentials are injected and revoked, when worker disks and logs are deleted, how agent images are reviewed and signed, which regions and compliance controls apply. Answer with the live page and docs, and if the detail is not published, say so. A hosted worker contains execution; it does not change the legal boundary of an assessment.</p>
+    </div>
+</div>
+
+<!-- WHO TO SELL TO -->
+<div class="section" id="sell">
+    <div class="card">
+        <h2>Who to sell to</h2>
+        <table>
+            <tr><th>Segment</th><th>Angle</th></tr>
+            <tr><td>Pentest firms and red teams</td><td>Continuous testing without the laptop risk; throughput per senior hour; harnesses they already know, hosted.</td></tr>
+            <tr><td>MSSPs and consultancies</td><td>White-label offensive capability on the same plan; sell engagements at 1/8 the model cost.</td></tr>
+            <tr><td>Bug bounty platforms</td><td>Validated findings at machine speed, reproduced before human review, inside authorized scope.</td></tr>
+            <tr><td>Security researchers</td><td>The cyber catalog and the harness culture; the CTF and community gate.</td></tr>
+            <tr><td>AI-native security vendors</td><td>Attack-our-model and eval partnership; the harness as their testing ground.</td></tr>
+        </table>
+        <h3>Qualification flag</h3>
+        <p>A buyer who cannot clear business verification cannot use the pod's offensive side. Surface that early; it is the fastest deal-killer. And the pod is for teams that do the work: a buyer with no authorized target and no tester has no use for a sandbox.</p>
+        <h3>Positioning vs the API</h3>
+        <p>The gateway API is for teams that run their own tooling. OrcaPod is for teams that want the harnesses hosted too. Zero and Ultra are the models; OrcaPod is the workshop they run in. Shield is the defense side of the same conversation.</p>
+    </div>
+</div>
+
+<!-- OBJECTIONS AND DEMO -->
+<div class="section" id="objections">
+    <div class="card">
+        <h2>Objections</h2>
+        <table>
+            <tr><th>They say</th><th>We say</th></tr>
+            <tr><td>"Our agents are free, we run them locally."</td><td>"The laptop is the attack surface. A compromised package inherits your credentials, your source, your network. ARTEX and CyberStrikeAI were taken down, and backdoors have turned up in OSS offsec tooling. Sandboxing should be the default, not an afterthought."</td></tr>
+            <tr><td>"We self-host everything."</td><td>"Self-hosted doesn't mean secure. Someone owns the dependencies, the images, and the re-builds. The pod moves that surface to an isolated worker you start and stop, and you can connect your own tools if you want them."</td></tr>
+            <tr><td>"$500 a month is a lot."</td><td>"It is agent-hours, not tokens, with the price locked 12 months, up to 2x subscription value in monthly model usage, unlimited sandbox usage, and zero-markup overflow. Compare it to the senior hours it replaces."</td></tr>
+            <tr><td>"Why is it gated?"</td><td>"The models are genuinely capable of offensive work. Gating keeps it to verified, authorized teams, which is who you want next to you."</td></tr>
+            <tr><td>"Can I trust a hosted boundary?"</td><td>"Honest answer: the worker keeps the agent off your machine, and your credentials and target data still enter our environment. Ask us the hard questions, isolation, egress, credential handling, deletion, and we answer from the live pages. Then run it against a target you own and decide from what you see."</td></tr>
+            <tr><td>"We already use our own agents."</td><td>"Then bring them. The pod hosts the catalog or connects your own tooling, and either way the execution is sandboxed and the billing is a locked monthly plan."</td></tr>
+        </table>
+        <h3>Demo flow, 10 to 15 minutes</h3>
+        <ol>
+            <li>Open on the supply-chain pain: "How much of your offsec tooling runs on the same machine as your credentials?"</li>
+            <li>Show the pod page: the harness grid, the cyber models, the from-$500 plan line.</li>
+            <li>Launch a harness on a domain you own and are authorized to test. Show the worker, the signed expiring link, the stop control.</li>
+            <li>Run one pass against a small target you control, and show a finding come back structured.</li>
+            <li>Close on access: "You are business-verified, the pod starts today. If not, verification starts at orcarouter.ai/research."</li>
+        </ol>
+        <p><strong>Caution:</strong> only demo against code, domains, or systems you own or have written authorization to test. Never demo offensive work without a live authorized engagement in place. A compromised worker session is not a story you want.</p>
+    </div>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="quiz">
+    <div class="card quiz">
+        <h2>Check your knowledge</h2>
+        <div class="q" id="oq1">
+            <p>1. What is the core reason OrcaPod exists?</p>
+            <label><input type="radio" name="orcapodq1" value="a"> Cheaper models</label>
+            <label><input type="radio" name="orcapodq1" value="b"> Running offsec agents away from the local machine and its credentials</label>
+            <label><input type="radio" name="orcapodq1" value="c"> Replacing penetration testers</label>
+        </div>
+        <div class="q" id="oq2">
+            <p>2. How is OrcaPod billed?</p>
+            <label><input type="radio" name="orcapodq2" value="a"> Per token, like the gateway</label>
+            <label><input type="radio" name="orcapodq2" value="b"> Agent-hours across 5-hour, weekly, and monthly windows, price locked 12 months</label>
+            <label><input type="radio" name="orcapodq2" value="c"> Per harness, per month</label>
+        </div>
+        <div class="q" id="oq3">
+            <p>3. When does an offensive worker start?</p>
+            <label><input type="radio" name="orcapodq3" value="a"> Immediately on signup</label>
+            <label><input type="radio" name="orcapodq3" value="b"> Only for a workspace that has verified a domain it owns, in an authorized engagement</label>
+            <label><input type="radio" name="orcapodq3" value="c"> After any payment method is added</label>
+        </div>
+        <div class="q" id="oq4">
+            <p>4. How should you describe the "uncensored" and "abliterated" models?</p>
+            <label><input type="radio" name="orcapodq4" value="a"> Fully unrestricted models</label>
+            <label><input type="radio" name="orcapodq4" value="b"> Refusal behavior reduced for authorized security research, with a fixed safety floor that cannot be turned off</label>
+            <label><input type="radio" name="orcapodq4" value="c"> Models that bypass all safety</label>
+        </div>
+        <div class="q" id="oq5">
+            <p>5. What does a harness figure like RedAmon's 97.1% XBOW mean for claims?</p>
+            <label><input type="radio" name="orcapodq5" value="a"> Our benchmark, quoted as ours</label>
+            <label><input type="radio" name="orcapodq5" value="b"> That project's own figure; label it "per the project's README"</label>
+            <label><input type="radio" name="orcapodq5" value="c"> An independent audit</label>
+        </div>
+        <button type="button" onclick="orcapodGrade()">Grade me</button>
+        <p class="score" id="orcapodScore"></p>
+    </div>
+</div>
+
+<!-- SOURCES -->
+<div class="section" id="sources">
+    <div class="card">
+        <h2>Sources</h2>
+        <ul>
+            <li>Launch post, @OrcaRouter X, Nov 30 2026: x.com/orcarouter/status/2127352432405713156</li>
+            <li>Product page (source of truth): orcarouter.ai/pod, live Dec 2 2026</li>
+            <li>Docs page (flag: still says "coming soon" while the site sells it): docs.orcarouter.ai/agent-infra/orcapod/overview</li>
+            <li>AlphaSignal coverage, Nov 30 2026: alphasignal.ai (agent-hours, price lock, overflow, payload retention; Shield figures vendor-reported)</li>
+            <li>Orca Shield launch release (PR Newswire): 87% attack-diversion, 83% poisoning-success, 5x attacker time, vendor-reported internal tests, label as ours and not independently reproduced</li>
+            <li>Gateway and cyber pages for the umbrella framing: orcarouter.ai/cyber, orcarouter.ai/orcacyber-zero</li>
+        </ul>
+        <p>Claim hygiene standing rules: quote the live pod page, label every figure (ours vs the project's own vs vendor-reported), never describe the catalog as unrestricted, and never promise what the worker containment details do not yet publish.</p>
+        <p><span class="badge">Build date: Dec 2, 2026</span></p>
+    </div>
+</div>
+
+</div>
+
+<script>
+var topLevel = (function(id){
+    return (id === 'pitch' || id === 'what' || id === 'harnesses' || id === 'models' || id === 'pricing' || id === 'access' || id === 'sell' || id === 'objections' || id === 'quiz' || id === 'sources');
+});
+function showTopTab(id){
+    var sections = document.querySelectorAll('.section');
+    for (var i = 0; i < sections.length; i++){
+        sections[i].classList.remove('active');
+    }
+    var target = document.getElementById(id);
+    if (target){
+        target.classList.add('active');
+        target.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+    var links = document.querySelectorAll('.nav a');
+    for (var j = 0; j < links.length; j++){
+        links[j].classList.remove('active');
+    }
+    var navLink = document.getElementById('nav-' + id);
+    if (navLink){
+        navLink.classList.add('active');
+    }
+}
+function orcapodGrade(){
+    var answers = {orcapodq1: 'b', orcapodq2: 'b', orcapodq3: 'b', orcapodq4: 'b', orcapodq5: 'b'};
+    var score = 0;
+    for (var name in answers){
+        var radios = document.querySelectorAll('input[name="' + name + '"]');
+        for (var i = 0; i < radios.length; i++){
+            if (radios[i].checked && radios[i].value === answers[name]){ score++; }
+        }
+    }
+    var el = document.getElementById('orcapodScore');
+    if (el){ el.textContent = score + ' / 5 correct. ' + (score === 5 ? 'Ready to sell the pod.' : (score >= 3 ? 'Close. Re-read the access and claim hygiene sections.' : 'Re-read the page before a customer call.')); }
+}
+</script>
+</body>
+</html>
