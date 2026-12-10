@@ -162,6 +162,14 @@ body {
         <p class="quote">"Open source doesn't mean safe. Self-hosted doesn't mean secure. Sandboxing should be the default, not an afterthought."</p>
     </div>
     <div class="card">
+        <h2>The story that sells it (Yi's analogy)</h2>
+        <div class="quote">
+            <p>"Imagine the mafia shows up at your house every day and steals your stuff. A better fence slows them down, but they keep coming. What you want is a system that makes them stop: one that finds the way they get in before they use it, turns their own tools into a trap, and makes your house the last one on the block worth hitting. That is the pod. It does not just stop the break-in. It gets inside their operation, learns their playbook, and disrupts it, so stealing from you stops being worth their time."</p>
+        </div>
+        <p><strong>Outcome-based selling:</strong> the story carries the outcome, the features carry the how. Sell the why: attackers stop targeting you because you are harder to hit than everyone else, and you find their way in before they use it.</p>
+        <p><strong>Hygiene:</strong> the analogy is a story, not a capability claim. We do not literally infiltrate attacker infrastructure. We run the same offensive agents they run, find the flaws before they are exploited, and make attacking you expensive. Tell the story, then land on the honest mechanism.</p>
+    </div>
+    <div class="card">
         <h2>Why this exists</h2>
         <ul>
             <li>Annual testing is point-in-time. Attackers test every day, and they are running AI agents now. The pod runs the red team continuously.</li>
@@ -247,7 +255,17 @@ body {
             <li><strong>No unlabeled numbers.</strong> Ours, the project's own, vendor-reported. Label every figure; a security buyer will check.</li>
             <li><strong>Microsoft is a conversation anchor,</strong> not a public claim. No invented specifics.</li>
             <li><strong>First touch still starts a conversation.</strong> The urgency lives in the demo and the numbers, not in a pitch-slap cold email.</li>
+            <li><strong>Outcome before feature.</strong> Yi's rule: sell the outcome the buyer feels, not the feature list. The mafia story lands because it names the outcome: they stop coming. Features prove the outcome; they never lead.</li>
         </ul>
+        <h3>Outcome map: what they feel, what the pod does</h3>
+        <table>
+            <tr><th>Outcome (what the buyer feels)</th><th>How the pod delivers it</th></tr>
+            <tr><td>They stop coming</td><td>Continuous scanning finds P0/P1 before exploitation; the hole is not there when they arrive.</td></tr>
+            <tr><td>We are harder to hit than everyone else</td><td>Offensive agents run against your own stack; you see what attackers would see, first.</td></tr>
+            <tr><td>No more annual-test surprise</td><td>Testing is continuous, not point-in-time; the gap between shipped and found closes.</td></tr>
+            <tr><td>Senior hours go to findings, not setup</td><td>16 hosted harnesses, zero installation, sandboxed workers.</td></tr>
+            <tr><td>The economics work</td><td>MSSPs white-label at 1/8 the model cost; the 2500 Ultra is $30K list, $25,500 billed yearly.</td></tr>
+        </table>
         <h3>One-liners</h3>
         <ul>
             <li>"Everyone is getting hacked. We help you find the vulnerabilities before they do."</li>
@@ -555,6 +573,12 @@ body {
             <label><input type="radio" name="orcapodq9" value="b"> Self-serve with verification for pentest firms, MSSPs, red teams, and bug bounty hunters; find them via CTFs, hackathons, creator and OSS partner tiers, and a public bug-finding benchmark; MSSPs graduate to the reseller program</label>
             <label><input type="radio" name="orcapodq9" value="c"> Sell only to bug bounty platforms</label>
         </div>
+        <div class="q" id="oq10">
+            <p>10. How do you use Yi's mafia story?</p>
+            <label><input type="radio" name="orcapodq10" value="a"> As a literal claim that the pod infiltrates attacker infrastructure</label>
+            <label><input type="radio" name="orcapodq10" value="b"> To sell the outcome: they stop coming, we are harder to hit, no annual-test surprise. Then prove it with the mechanism and the labeled numbers</label>
+            <label><input type="radio" name="orcapodq10" value="c"> Skip it; buyers only want features and specs</label>
+        </div>
         <button type="button" onclick="orcapodGrade()">Grade me</button>
         <p class="score" id="orcapodScore"></p>
     </div>
@@ -604,7 +628,7 @@ function showTopTab(id){
     }
 }
 function orcapodGrade(){
-    var answers = {orcapodq1: 'b', orcapodq2: 'b', orcapodq3: 'b', orcapodq4: 'b', orcapodq5: 'b', orcapodq6: 'b', orcapodq7: 'b', orcapodq8: 'a', orcapodq9: 'b'};
+    var answers = {orcapodq1: 'b', orcapodq2: 'b', orcapodq3: 'b', orcapodq4: 'b', orcapodq5: 'b', orcapodq6: 'b', orcapodq7: 'b', orcapodq8: 'a', orcapodq9: 'b', orcapodq10: 'b'};
     var score = 0;
     for (var name in answers){
         var radios = document.querySelectorAll('input[name="' + name + '"]');
@@ -613,7 +637,7 @@ function orcapodGrade(){
         }
     }
     var el = document.getElementById('orcapodScore');
-    if (el){ el.textContent = score + ' / 9 correct. ' + (score === 9 ? 'Ready to sell the pod.' : (score >= 7 ? 'Close. Re-read the playbook and claim hygiene sections.' : 'Re-read the page before a customer call.')); }
+    if (el){ el.textContent = score + ' / 10 correct. ' + (score === 10 ? 'Ready to sell the pod.' : (score >= 8 ? 'Close. Re-read the playbook and claim hygiene sections.' : 'Re-read the page before a customer call.')); }
 }
 </script>
 </body>
