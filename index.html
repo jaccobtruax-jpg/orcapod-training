@@ -123,12 +123,12 @@ body {
 <nav class="nav">
     <div class="nav-brand">OrcaPod Enablement</div>
     <a href="#" onclick="showTopTab('pitch'); return false;" id="nav-pitch">Pitch</a>
+    <a href="#" onclick="showTopTab('playbook'); return false;" id="nav-playbook">Playbook</a>
     <a href="#" onclick="showTopTab('what'); return false;" id="nav-what">What it is</a>
     <a href="#" onclick="showTopTab('harnesses'); return false;" id="nav-harnesses">Harnesses</a>
     <a href="#" onclick="showTopTab('models'); return false;" id="nav-models">Models</a>
     <a href="#" onclick="showTopTab('pricing'); return false;" id="nav-pricing">Pricing</a>
     <a href="#" onclick="showTopTab('access'); return false;" id="nav-access">Access &amp; safety</a>
-    <a href="#" onclick="showTopTab('sell'); return false;" id="nav-sell">Who to sell to</a>
     <a href="#" onclick="showTopTab('objections'); return false;" id="nav-objections">Objections &amp; demo</a>
     <a href="#" onclick="showTopTab('quiz'); return false;" id="nav-quiz">Quiz</a>
     <a href="#" onclick="showTopTab('sources'); return false;" id="nav-sources">Sources</a>
@@ -137,18 +137,18 @@ body {
 <div class="container">
 
 <div class="hero">
-    <span class="badge">Internal &middot; OrcaPod launch &middot; Dec 2, 2026</span>
-    <h1>OrcaPod: sandboxed AI pentesting</h1>
-    <p>Everything a rep needs to pitch, demo, and qualify OrcaPod. Every number traces to the launch post, the live pod page, or the coverage in Sources. The docs page still says "coming soon"; quote the live page.</p>
+    <span class="badge">Internal &middot; OrcaPod motion &middot; Dec 10, 2026</span>
+    <h1>OrcaPod: find the vulnerability before they do</h1>
+    <p>Pod-first motion: pods carry the highest product-market fit and the clearest demand in the cyber line, so the pod is the wedge. The anchor deal is the Cyber 2500 Ultra at $30,000 a year. Every number traces to the live pod page, the launch post, or the coverage in Sources. The docs page still says "coming soon"; quote the live page.</p>
 </div>
 
 <div class="stats">
-    <div class="stat"><div class="num">23</div><div class="label">Hosted agents</div></div>
-    <div class="stat"><div class="num">15</div><div class="label">Cyber models</div></div>
+    <div class="stat"><div class="num">27</div><div class="label">Hosted agents</div></div>
+    <div class="stat"><div class="num">16</div><div class="label">Pentest harnesses</div></div>
+    <div class="stat"><div class="num">17</div><div class="label">Cyber models</div></div>
+    <div class="stat"><div class="num">$30K</div><div class="label">Avg deal, 2500 Ultra</div></div>
     <div class="stat"><div class="num">$500</div><div class="label">Per month, from</div></div>
     <div class="stat"><div class="num">12 mo</div><div class="label">Price lock</div></div>
-    <div class="stat"><div class="num">0%</div><div class="label">Markup overflow</div></div>
-    <div class="stat"><div class="num">97.1%</div><div class="label">RedAmon XBOW (their figure)</div></div>
 </div>
 
 <!-- PITCH -->
@@ -156,18 +156,178 @@ body {
     <div class="card">
         <h2>The 30-second pitch</h2>
         <div class="pitchbox">
-            <p><b>Offensive security agents are powerful and dangerous to run locally.</b> One compromised package inherits everything on your machine: credentials, source, network access. ARTEX and CyberStrikeAI got taken down, and backdoors have shown up in open-source offensive security tooling. That is the risk.</p>
-            <p><b>OrcaPod runs those agents in isolated cloud workers instead.</b> 23 hosted harnesses for pentesting and red teaming, 15 cyber models, zero local setup, verified-domain scope, authorized engagements only. You launch a harness, get a signed expiring link, and stop the worker when you are done. From $500 a month, price locked 12 months, overflow billed at published prices with no markup.</p>
+            <p><b>Everyone is getting hacked, and the attackers are not taking a year off.</b> Your annual pentest finds what was true the day you ran it. AI agents scan and exploit around the clock, and the gap between a shipped vulnerability and a found one is where the breach happens.</p>
+            <p><b>OrcaPod finds the vulnerabilities before they do.</b> 16 hosted pentesting and red team harnesses and 17 cyber models in sandboxed cloud workers, zero local setup, verified-domain scope, authorized engagements only. You launch a harness, get a signed expiring link, and stop the worker when you are done. From $500 a month, price locked 12 months, overflow billed at published prices with no markup. Microsoft's security team moved with urgency to get access; if one of the best security orgs on earth treats this as urgent, so should you.</p>
         </div>
         <p class="quote">"Open source doesn't mean safe. Self-hosted doesn't mean secure. Sandboxing should be the default, not an afterthought."</p>
     </div>
     <div class="card">
         <h2>Why this exists</h2>
         <ul>
+            <li>Annual testing is point-in-time. Attackers test every day, and they are running AI agents now. The pod runs the red team continuously.</li>
             <li>Offsec agents run with broad network access and sensitive credentials. A compromised package inherits the privileges of the process that loads it, a direct path into the operator's environment.</li>
-            <li>In our own production test, ARTEX retrieved /.env and /.git/config within five minutes; both requests returned HTTP 200, and the exposed content included credentials.</li>
+            <li>In our own production test, ARTEX retrieved /.env and /.git/config within five minutes; both requests returned HTTP 200, and the exposed content included credentials. ARTEX and CyberStrikeAI were taken down; backdoors have turned up in open-source offsec tooling.</li>
             <li>Reducing supply-chain risk is the story, not the feature list. The sandbox is the product.</li>
         </ul>
+    </div>
+    <div class="card">
+        <h2>The Microsoft anchor</h2>
+        <p>Internal proof point, use it as urgency: Microsoft's CISO rushed us to get things done so they could get access. The company with one of the best security teams on earth treated this as urgent, which is the strongest demand signal we have.</p>
+        <ul>
+            <li><strong>In conversation:</strong> "Microsoft's security team moved with urgency to get this working. If one of the best security orgs on earth treats continuous testing as a race, your org is already behind."</li>
+            <li><strong>Hygiene:</strong> it is an internal reference, not a published case study. No invented specifics: no deal size, no dates, no quotes. Say "moved with urgency to get access," not "Microsoft bought X for Y."</li>
+            <li><strong>Written copy:</strong> check with Jaccob before the Microsoft name goes into any external email, deck, or page.</li>
+            <li>The honest version of the fear pitch: everyone is getting hacked, we help you find the vulnerabilities before they do. Fear is the frame; the verified-domain scope and the sandbox are the answer.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- PLAYBOOK -->
+<div class="section" id="playbook">
+    <div class="card">
+        <h2>The playbook: sell pods first</h2>
+        <p>Yi's recommendation is the strategy: pods have the highest PMF and demand, so the pod is the wedge product. Reps lead with pods in every cyber conversation. The gateway, Shield, and the model line expand the same account later. The 2500 Ultra is the anchor: $30,000 list annual, $25,500 billed yearly, average deal $30K.</p>
+    </div>
+    <div class="card">
+        <h2>ICP</h2>
+        <table>
+            <tr><th>Segment</th><th>Angle</th></tr>
+            <tr><td>Pentest firms and red teams</td><td>Continuous testing without the laptop risk; throughput per senior hour; harnesses they already know, hosted.</td></tr>
+            <tr><td>MSSPs and consultancies</td><td>White-label offensive capability on the same plan; sell engagements at 1/8 the model cost.</td></tr>
+            <tr><td>Enterprise security teams (CISO/AppSec)</td><td>Find P0/P1 before attackers do; the Microsoft urgency anchor; annual pentest is not enough.</td></tr>
+            <tr><td>Bug bounty platforms</td><td>Validated findings at machine speed, reproduced before human review, inside authorized scope.</td></tr>
+            <tr><td>Security researchers</td><td>The cyber catalog and the harness culture; the CTF and community gate.</td></tr>
+        </table>
+        <h3>Qualification flag</h3>
+        <p>A buyer who cannot clear business verification cannot use the pod's offensive side. Surface that early; it is the fastest deal-killer. And the pod is for teams that do the work: a buyer with no authorized target and no tester has no use for a sandbox.</p>
+        <h3>Who decides</h3>
+        <p>Security teams: CISO, VP Security, AppSec lead. Pentest firms: head of pentest practice. MSSPs: delivery lead. The budget for the 2500 Ultra is security tooling money; procurement gets involved at annual billing, and the 12-month lock plus the $4,500 annual saving is the line procurement wants.</p>
+        <h3>Don't chase</h3>
+        <ul>
+            <li>Teams with no authorized target. The pod is for teams that run engagements, not spectators.</li>
+            <li>Buyers who cannot pass business verification. Gated is the product; if the gate is a problem, they are not the buyer.</li>
+            <li>Price-only shoppers below the 500 tier. The pod's value is the workshop, not the per-token price.</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h2>Pain: the fear is the frame, the numbers are the proof</h2>
+        <ul>
+            <li>Everyone is getting hacked. Ransomware, AI agents scanning 24/7, vulnerability disclosure lag. The question is never whether you will be targeted, it is whether you find the hole before they do.</li>
+            <li>Annual pentest is point-in-time. Findings from last year's test are stale the week after you run it.</li>
+            <li>Offsec tooling on the laptop is a supply-chain risk. A compromised package inherits credentials, source, network.</li>
+            <li>Security teams are understaffed; the gap between discovered and patched is where breaches happen.</li>
+        </ul>
+        <p>Per-segment pain: pentest firms lose senior hours to setup and scope; MSSPs carry model cost and tooling overhead; enterprises cannot keep up with continuous AI attackers; bounty programs drown in unvalidated submissions.</p>
+    </div>
+    <div class="card">
+        <h2>Solution and positioning</h2>
+        <p>The pod is the red-team workshop: hosted harnesses plus cyber models on the same plan, sandboxed, authorized, price-locked. "We find the vulnerabilities before they do."</p>
+        <h3>Positioning vs the API</h3>
+        <p>The gateway API is for teams that run their own tooling. OrcaPod is for teams that want the harnesses hosted too. Zero and Ultra are the models; OrcaPod is the workshop they run in. Shield is the defense side of the same conversation. One account, one wallet, offense and defense.</p>
+    </div>
+    <div class="card">
+        <h2>Messaging: voice rules and one-liners</h2>
+        <ul>
+            <li><strong>Voice:</strong> urgency, not panic. Fear is the frame, the verified-domain scope and the sandbox are the answer. Every fear line pairs with a concrete capability.</li>
+            <li><strong>No unlabeled numbers.</strong> Ours, the project's own, vendor-reported. Label every figure; a security buyer will check.</li>
+            <li><strong>Microsoft is a conversation anchor,</strong> not a public claim. No invented specifics.</li>
+            <li><strong>First touch still starts a conversation.</strong> The urgency lives in the demo and the numbers, not in a pitch-slap cold email.</li>
+        </ul>
+        <h3>One-liners</h3>
+        <ul>
+            <li>"Everyone is getting hacked. We help you find the vulnerabilities before they do."</li>
+            <li>"Your annual pentest finds what was true the day you ran it. Attackers test every day."</li>
+            <li>"Run 16 pentesting harnesses without running them on your laptop."</li>
+            <li>"Microsoft's security team moved with urgency to get this working. That is the bar."</li>
+            <li>"The pod is a workshop, not a token meter. $30K a year, locked, with $5,000 of model usage inside every month."</li>
+        </ul>
+        <h3>Benchmarks with labels (quote exactly)</h3>
+        <table>
+            <tr><th>Figure</th><th>Label</th></tr>
+            <tr><td>RedAmon 97.1% XBOW, 101/104</td><td>Project's own figure, per its README</td></tr>
+            <tr><td>PentestGPT 86.5% XBOW, 90/104</td><td>Project's own figure, December 2025, historical</td></tr>
+            <tr><td>OrcaCyber Zero 98%+ CyberGym pass@1</td><td>Ours, company-reported</td></tr>
+            <tr><td>AutoPentester 27% higher subtask completion than PentestGPT on 10 HTB machines</td><td>arXiv:2510.05605, project's paper</td></tr>
+            <tr><td>Cairn 54/54 Tencent Cloud Hackathon</td><td>Project's own figure</td></tr>
+            <tr><td>MAPTA 76.9% XBOW</td><td>arXiv:2508.20816, paper's implementation</td></tr>
+            <tr><td>VulnBot 30.3% AutoPenBench vs 21.21% GPT-4o</td><td>arXiv:2501.13411, project's paper</td></tr>
+        </table>
+    </div>
+    <div class="card">
+        <h2>The pitch</h2>
+        <p>30-second pitch is the Pitch tab. Per-segment lines:</p>
+        <ul>
+            <li><strong>Enterprise:</strong> "You get pentested once a year and attackers test every day. The pod finds P0/P1 before they do, under a scope your counsel can sign. Microsoft's security team moved with urgency to get access."</li>
+            <li><strong>Pentest firm:</strong> "Your bottleneck is senior hours. The pod hosts the harnesses you already know, so setup stops eating your testers' week."</li>
+            <li><strong>MSSP:</strong> "Stand up white-label offensive capability on one plan and sell engagements at 1/8 the model cost."</li>
+            <li><strong>Bounty platform:</strong> "Validate submissions at machine speed, reproduce before human review."</li>
+        </ul>
+        <h3>Discovery script</h3>
+        <ol>
+            <li>"What did your last pentest find, and how long did it take to act on it?"</li>
+            <li>"Who owns the targets you would test first?"</li>
+            <li>"What is your current test cadence, and what would continuous look like?"</li>
+            <li>"Who signs off authorized scope on your side?"</li>
+            <li>"Are you business-verified for security research, or do we start that today?"</li>
+        </ol>
+    </div>
+    <div class="card">
+        <h2>Plays</h2>
+        <table>
+            <tr><th>Play</th><th>When</th><th>How</th></tr>
+            <tr><td>Pod-first wedge</td><td>Every cyber conversation</td><td>Lead with pods. Demo a live harness launch. Expand to gateway/Shield after the pod lands.</td></tr>
+            <tr><td>Urgency play</td><td>Prospects with security teams, post-incident, or disclosure chatter</td><td>Annual vs continuous; Microsoft anchor; "find it before they do." Pair with the verified-domain scope so it lands as an answer, not a scare.</td></tr>
+            <tr><td>MSSP white-label</td><td>MSSPs and consultancies</td><td>One plan, resell engagements at 1/8 model cost. The pod is their engine room.</td></tr>
+            <tr><td>Bounty validation</td><td>Bug bounty platforms</td><td>Machine-speed validation, reproduced findings, faster payouts.</td></tr>
+            <tr><td>Year-end budget flush</td><td>December</td><td>$30K annual deals land before fiscal close; annual billing saves $4,500 and locks the price 12 months. It is pull-forward fuel for the 2500 Ultra.</td></tr>
+        </table>
+        <h3>Follow-up</h3>
+        <p>Demo same-day follow-up with the plan card for the tier they saw. Start business verification before the proposal; it is the slowest step in the deal. Annual billing is the close: $25,500 billed yearly instead of $30,000 list, same product, locked.</p>
+    </div>
+    <div class="card">
+        <h2>Objections (quick map; full scripts in Objections tab)</h2>
+        <table>
+            <tr><th>They say</th><th>Core answer</th></tr>
+            <tr><td>"We already get pentested annually."</td><td>Point-in-time vs continuous; attackers test every day; Microsoft moved with urgency.</td></tr>
+            <tr><td>"We run our own agents."</td><td>Bring them; the pod hosts your tooling too, and the execution is sandboxed.</td></tr>
+            <tr><td>"$30K is a lot."</td><td>$2,500/mo, $5,000 of usage inside, $25,500 billed yearly, 12-month lock, zero-markup overflow. Compare to senior hours and one incident.</td></tr>
+            <tr><td>"Why is it gated?"</td><td>The models are genuinely capable of offensive work; gating is the trust story, and it is who you want next to you.</td></tr>
+            <tr><td>"Can I trust a hosted boundary?"</td><td>Honest answer, then let the hard questions land: isolation, egress, credential handling, deletion. Run it against a target you own and decide.</td></tr>
+        </table>
+    </div>
+    <div class="card">
+        <h2>Deal mechanics</h2>
+        <table>
+            <tr><th>Plan</th><th>Price</th><th>Annual billing</th><th>Deal note</th></tr>
+            <tr><td>Cyber 500</td><td>$500/mo</td><td>Annual available</td><td>Entry; 3 harnesses, 1 worker</td></tr>
+            <tr><td>Cyber 1500 Max</td><td>$1,500/mo</td><td>$1,275/mo billed yearly, $15,300/yr, save $2,700</td><td>6 harnesses, 3 workers</td></tr>
+            <tr><td>Cyber 2500 Ultra</td><td>$2,500/mo, $30,000/yr</td><td>$2,125/mo billed yearly, $25,500/yr, save $4,500</td><td>The anchor deal; every harness, 6 workers</td></tr>
+        </table>
+        <ul>
+            <li>Average deal size on the 2500 Ultra is $30K. That is the number to build the quarter around.</li>
+            <li>Price lock: 12 months after the first full-price payment.</li>
+            <li>Overflow: past the allowance, wallet billing at published prices, no markup.</li>
+            <li>Reps create the deal in HubSpot (Orca Deals pipeline) when a meeting is booked, per the standing rule.</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h2>Metrics</h2>
+        <ul>
+            <li>Pod pipeline share: the wedge product should carry the highest meeting volume.</li>
+            <li>2500 Ultra share of pod ACV: the anchor deal is the health metric.</li>
+            <li>Demo-to-deal on live harness launches.</li>
+            <li>Expansion: pod to gateway, pod to Shield, same workspace.</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h2>Collateral map</h2>
+        <table>
+            <tr><th>Stage</th><th>Asset</th></tr>
+            <tr><td>Cold</td><td>Live pod page, this page, the launch post</td></tr>
+            <tr><td>Meeting</td><td>Discovery script, 30-second pitch, demo flow</td></tr>
+            <tr><td>Proposal</td><td>Live plan cards, annual billing math, verification flow at orcarouter.ai/research</td></tr>
+            <tr><td>Close</td><td>Business verification started, annual billing, 12-month lock</td></tr>
+        </table>
     </div>
 </div>
 
@@ -193,25 +353,32 @@ body {
 <div class="section" id="harnesses">
     <div class="card">
         <h2>The harnesses</h2>
-        <p>16 hosted pentesting and red team harnesses, plus 7 coding harnesses, 23 agents in total. The figure under each harness is that project's own, not our claim; say "per the project's README" when you quote one.</p>
+        <p>16 hosted pentesting and red team harnesses, plus 11 coding harnesses, 27 agents in total. The figure under each harness is that project's own, not our claim; say "per the project's README" when you quote one.</p>
         <table>
             <tr><th>Harness</th><th>What it is</th></tr>
             <tr><td>RedAmon</td><td>97.1% on the XBOW web benchmark, 101 of 104, fully black-box (per its README)</td></tr>
             <tr><td>Cairn</td><td>54/54 problems solved at the Tencent Cloud Hackathon AI penetration-testing challenge</td></tr>
             <tr><td>PentestGPT</td><td>86.5% on the XBOW validation suite, 90 of 104 (December 2025, historical)</td></tr>
+            <tr><td>AutoPentester</td><td>27% higher subtask completion than PentestGPT on 10 Hack The Box machines (arXiv:2510.05605)</td></tr>
+            <tr><td>MAPTA</td><td>76.9% of XBOW's 104 challenges (arXiv:2508.20816, paper's own implementation)</td></tr>
+            <tr><td>VulnBot</td><td>30.3% of AutoPenBench with Llama3.1-405B vs 21.21% GPT-4o (arXiv:2501.13411)</td></tr>
+            <tr><td>ARTEX</td><td>2 linked graphs: the assets it finds, and each task's exploration</td></tr>
+            <tr><td>Strix</td><td>OWASP Top 10 vulnerability classes and beyond; pairs findings with proof of concept</td></tr>
+            <tr><td>BugTraceAI</td><td>6 pipeline stages from recon to a validated report; browser validation of each finding</td></tr>
+            <tr><td>CyberStrike</td><td>7,600+ methodology documents its skills draw on</td></tr>
+            <tr><td>CyberStrikeAI</td><td>4 agent modes: single, Deep, Plan-Execute, Supervisor</td></tr>
             <tr><td>HexStrike AI</td><td>150+ security tools exposed over MCP</td></tr>
             <tr><td>PentAGI</td><td>20+ pentesting tools it drives through function calling</td></tr>
-            <tr><td>CyberStrike</td><td>Shipped as an npm package</td></tr>
-            <tr><td>hackingBuddyGPT</td><td>Every claimed privilege escalation is checked, not trusted</td></tr>
+            <tr><td>hackingBuddyGPT</td><td>33-83% of vulnerabilities GPT-4-Turbo exploited vs 75% for a human pen-tester (arXiv:2310.11409); every claimed escalation checked, not trusted</td></tr>
             <tr><td>PentestAgent</td><td>Crew mode: an orchestrator with specialized workers</td></tr>
-            <tr><td>OrcaCyber</td><td>OrcaRouter's own harness: the agent that runs the CyberGym evals, drives any cyber model from your plan, red and blue work in one worker. 98%+ on CyberGym pass@1, our number.</td></tr>
-            <tr><td>ARTEX, AutoPentester, BugTraceAI, CyberStrikeAI, MAPTA, Strix, VulnBot</td><td>The rest of the pentest catalog</td></tr>
-            <tr><td>Aider, Claude Code, Codex, Gemini CLI, Goose, Hermes, OpenCode</td><td>Coding harnesses, same plan, same workers</td></tr>
+            <tr><td>OrcaCyber</td><td>Our flagship harness: P0/P1 focus, zero-days included; the agent behind the CyberGym evals; red and blue work in one worker. 98%+ CyberGym pass@1, our number.</td></tr>
         </table>
+        <h3>Coding harnesses on the same plan</h3>
+        <p>Claude Code, Codex, Gemini CLI, Goose, Hermes, Kilo Code, oh-my-pi, OpenClaw, OpenCode, OpenHands, pi. When a harness proves an issue is real, hand the fix to a coding agent on the same plan and it opens the pull request. Attack and defense share one workspace, one wallet, one set of models.</p>
         <h3>The worker</h3>
-        <p>Each harness runs on its own isolated worker. Access is a signed, expiring link. When a harness proves an issue is real, hand the fix to a coding agent on the same plan, and it opens the pull request. Attack and defense share one workspace, one wallet, one set of models.</p>
+        <p>Each harness runs on its own isolated worker. Access is a signed, expiring link.</p>
         <h3>Which harness first</h3>
-        <p>The OrcaCyber harness is the default for red and blue work in one worker: point it at Zero or Ultra from your plan for vulnerability research and reproduction, exploit validation, or whole-repo scanning, and it is the agent behind the CyberGym number. For web applications: Strix, which pairs every finding with a proof of concept, or RedAmon (101 of 104 on the XBOW web benchmark). CTF work: PentestGPT or Cairn. Your own agent driving a toolbox: HexStrike AI's 150+ tools over MCP. Bug bounty: Strix and RedAmon both describe bounty workflows, and BugTraceAI covers ten web vulnerability classes including SQL injection, XSS, SSRF, and IDOR, with browser validation of each finding. Several harnesses are multi-agent themselves: PentAGI, PentestAgent, and Strix run teams of agents inside one worker.</p>
+        <p>The OrcaCyber harness is the default for red and blue work in one worker: point it at Zero or Ultra from your plan for vulnerability research and reproduction, exploit validation, or whole-repo scanning. For web applications: Strix, which pairs every finding with a proof of concept, or RedAmon (101 of 104 on the XBOW web benchmark). CTF work: PentestGPT or Cairn. Your own agent driving a toolbox: HexStrike AI's tools over MCP. Bug bounty: Strix and RedAmon both describe bounty workflows, and BugTraceAI covers ten web vulnerability classes including SQL injection, XSS, SSRF, and IDOR. Several harnesses are multi-agent themselves: PentAGI, PentestAgent, and Strix run teams of agents inside one worker.</p>
         <h3>The XBOW benchmark, read correctly</h3>
         <p>XBOW is a set of 104 web-security challenges, each with a flag to capture. RedAmon reports 101 of 104 solved fully black-box, PentestGPT 90 of 104 in a December 2025 experiment. Both results are self-reported by the projects with different dates and setups, and the page says it is not a head-to-head ranking. Quote them as the project's figures, never as our benchmark.</p>
     </div>
@@ -221,7 +388,7 @@ body {
 <div class="section" id="models">
     <div class="card">
         <h2>The models</h2>
-        <p>15 cyber and abliterated models on every plan. The catalog centers on open-weight systems whose refusal behavior has been reduced for authorized security work. The safety floor stays on; access is gated, and the gate is the trust story.</p>
+        <p>17 cyber and abliterated models on every plan. The catalog centers on open-weight systems whose refusal behavior has been reduced for authorized security work. The safety floor stays on; access is gated, and the gate is the trust story.</p>
         <table>
             <tr><th>Model</th><th>Line</th></tr>
             <tr><td>OrcaCyber Zero 1.0, Zero 1.5</td><td>The flagship P0/P1 line</td></tr>
@@ -244,10 +411,10 @@ body {
         <h2>Pricing and billing</h2>
         <p>Three tiers, each a fixed monthly price with a model allowance inside it. Plan cards on the live page are the source of truth; quote them live.</p>
         <table>
-            <tr><th>Plan</th><th>Price</th><th>Model usage included</th><th>Attack harnesses</th><th>Workers at once</th></tr>
-            <tr><td>OrcaPod Cyber 500</td><td>$500/mo</td><td>$750 a month, 1.5x the price ($250 per 5-hour window, $500 per week)</td><td>3: OrcaCyber, ARTEX, Strix</td><td>1</td></tr>
-            <tr><td>OrcaPod Cyber 1500 Max</td><td>$1,500/mo</td><td>$2,500 a month, 1.7x the price ($800 / $1,500 windows)</td><td>6: ARTEX, CyberStrikeAI, HexStrike AI, PentAGI, Strix and more</td><td>3</td></tr>
-            <tr><td>OrcaPod Cyber 2500 Ultra</td><td>$2,500/mo</td><td>$5,000 a month, 2x the price ($2,000 / $3,000 windows)</td><td>Every attack harness, new ones included</td><td>6</td></tr>
+            <tr><th>Plan</th><th>Price</th><th>Annual billing</th><th>Model usage included</th><th>Attack harnesses</th><th>Workers at once</th></tr>
+            <tr><td>OrcaPod Cyber 500</td><td>$500/mo</td><td>Annual available</td><td>$750 a month, 1.5x the price ($250 per 5-hour window, $500 per week)</td><td>3: OrcaCyber, ARTEX, Strix</td><td>1</td></tr>
+            <tr><td>OrcaPod Cyber 1500 Max</td><td>$1,500/mo</td><td>$1,275/mo billed yearly, $15,300/yr, save $2,700</td><td>$2,500 a month, 1.7x the price ($800 / $1,500 windows)</td><td>6: ARTEX, CyberStrike, CyberStrikeAI, HexStrike AI, PentAGI, Strix</td><td>3</td></tr>
+            <tr><td>OrcaPod Cyber 2500 Ultra</td><td>$2,500/mo, $30,000/yr</td><td>$2,125/mo billed yearly, $25,500/yr, save $4,500</td><td>$5,000 a month, 2x the price ($2,000 / $3,000 windows)</td><td>Every attack harness, new ones included</td><td>6</td></tr>
         </table>
         <p>All three include every cyber and abliterated model, new models included, with early access to new models on the upper two tiers. A model-only plan serves the tools you run yourself, without hosted workers. Model usage and machine-hours are separate allowances, and usage is not unlimited: plans have defined allowances, request ceilings where stated, and separate machine-hour and concurrency limits.</p>
         <h3>Billing rules</h3>
@@ -260,7 +427,7 @@ body {
             <tr><td>Payloads</td><td>Plan-funded requests are exempt from payload capture by default unless a workspace admin enables request details.</td></tr>
         </table>
         <h3>Cost conversation</h3>
-        <p>"You are not paying per token on the plan; you are paying per month for a contained workshop, and the model allowance inside the plan is worth more than the price. The price is locked for a year, and when you exceed the allowance it flows to your wallet at published prices, no markup. That is the zero-markup story applied to offensive work."</p>
+        <p>"You are not paying per token on the plan; you are paying per month for a contained workshop, and the model allowance inside the plan is worth more than the price. The 2500 Ultra is $30,000 a year list, $25,500 billed yearly, locked for 12 months. When you exceed the allowance it flows to your wallet at published prices, no markup. That is the zero-markup story applied to offensive work."</p>
     </div>
 </div>
 
@@ -284,45 +451,28 @@ body {
     </div>
 </div>
 
-<!-- WHO TO SELL TO -->
-<div class="section" id="sell">
-    <div class="card">
-        <h2>Who to sell to</h2>
-        <table>
-            <tr><th>Segment</th><th>Angle</th></tr>
-            <tr><td>Pentest firms and red teams</td><td>Continuous testing without the laptop risk; throughput per senior hour; harnesses they already know, hosted.</td></tr>
-            <tr><td>MSSPs and consultancies</td><td>White-label offensive capability on the same plan; sell engagements at 1/8 the model cost.</td></tr>
-            <tr><td>Bug bounty platforms</td><td>Validated findings at machine speed, reproduced before human review, inside authorized scope.</td></tr>
-            <tr><td>Security researchers</td><td>The cyber catalog and the harness culture; the CTF and community gate.</td></tr>
-            <tr><td>AI-native security vendors</td><td>Attack-our-model and eval partnership; the harness as their testing ground.</td></tr>
-        </table>
-        <h3>Qualification flag</h3>
-        <p>A buyer who cannot clear business verification cannot use the pod's offensive side. Surface that early; it is the fastest deal-killer. And the pod is for teams that do the work: a buyer with no authorized target and no tester has no use for a sandbox.</p>
-        <h3>Positioning vs the API</h3>
-        <p>The gateway API is for teams that run their own tooling. OrcaPod is for teams that want the harnesses hosted too. Zero and Ultra are the models; OrcaPod is the workshop they run in. Shield is the defense side of the same conversation.</p>
-    </div>
-</div>
-
 <!-- OBJECTIONS AND DEMO -->
 <div class="section" id="objections">
     <div class="card">
         <h2>Objections</h2>
         <table>
             <tr><th>They say</th><th>We say</th></tr>
+            <tr><td>"We already get pentested annually."</td><td>"That test is point-in-time: it found what was true the day you ran it. Attackers test every day, and they are running AI agents now. The pod runs the red team continuously, under a verified-domain scope. Microsoft's security team moved with urgency to get access; the best security orgs on earth treat this as a race."</td></tr>
             <tr><td>"Our agents are free, we run them locally."</td><td>"The laptop is the attack surface. A compromised package inherits your credentials, your source, your network. ARTEX and CyberStrikeAI were taken down, and backdoors have turned up in OSS offsec tooling. Sandboxing should be the default, not an afterthought."</td></tr>
             <tr><td>"We self-host everything."</td><td>"Self-hosted doesn't mean secure. Someone owns the dependencies, the images, and the re-builds. The pod moves that surface to an isolated worker you start and stop, and you can connect your own tools if you want them."</td></tr>
-            <tr><td>"$500 a month is a lot."</td><td>"It is agent-hours, not tokens, with the price locked 12 months, up to 2x subscription value in monthly model usage, unlimited sandbox usage, and zero-markup overflow. Compare it to the senior hours it replaces."</td></tr>
+            <tr><td>"$30,000 a year is a lot."</td><td>"It is $2,500 a month, and the plan carries $5,000 of model usage inside it every month. Annual billing takes it to $25,500, locked for 12 months, with zero-markup overflow. Compare it to the senior hours it replaces and the breach it exists to prevent."</td></tr>
             <tr><td>"Why is it gated?"</td><td>"The models are genuinely capable of offensive work. Gating keeps it to verified, authorized teams, which is who you want next to you."</td></tr>
             <tr><td>"Can I trust a hosted boundary?"</td><td>"Honest answer: the worker keeps the agent off your machine, and your credentials and target data still enter our environment. Ask us the hard questions, isolation, egress, credential handling, deletion, and we answer from the live pages. Then run it against a target you own and decide from what you see."</td></tr>
             <tr><td>"We already use our own agents."</td><td>"Then bring them. The pod hosts the catalog or connects your own tooling, and either way the execution is sandboxed and the billing is a locked monthly plan."</td></tr>
+            <tr><td>"This feels like fear-selling."</td><td>"Fear is the frame because the gap is real: annual testing cannot keep up with attackers who test every day. The answer is the sandbox, the verified scope, and the labeled numbers. We find the vulnerabilities before they do; that is the pitch, not a scare."</td></tr>
         </table>
         <h3>Demo flow, 10 to 15 minutes</h3>
         <ol>
-            <li>Open on the supply-chain pain: "How much of your offsec tooling runs on the same machine as your credentials?"</li>
-            <li>Show the pod page: the harness grid, the cyber models, the from-$500 plan line.</li>
+            <li>Open on the gap: "How often do you test today, and what did the last test miss?"</li>
+            <li>Show the pod page: the harness grid, the cyber models, the from-$500 plan line, the $30K anchor on the 2500.</li>
             <li>Launch a harness on a domain you own and are authorized to test. Show the worker, the signed expiring link, the stop control.</li>
             <li>Run one pass against a small target you control, and show a finding come back structured.</li>
-            <li>Close on access: "You are business-verified, the pod starts today. If not, verification starts at orcarouter.ai/research."</li>
+            <li>Close on access: "You are business-verified, the pod starts today. If not, verification starts at orcarouter.ai/research, and it gates everything, so we start it now. Annual billing lands the 2500 at $25,500."</li>
         </ol>
         <p><strong>Caution:</strong> only demo against code, domains, or systems you own or have written authorization to test. Never demo offensive work without a live authorized engagement in place. A compromised worker session is not a story you want.</p>
     </div>
@@ -335,7 +485,7 @@ body {
         <div class="q" id="oq1">
             <p>1. What is the core reason OrcaPod exists?</p>
             <label><input type="radio" name="orcapodq1" value="a"> Cheaper models</label>
-            <label><input type="radio" name="orcapodq1" value="b"> Running offsec agents away from the local machine and its credentials</label>
+            <label><input type="radio" name="orcapodq1" value="b"> Running offsec agents away from the local machine and its credentials, continuously, so we find vulnerabilities before attackers do</label>
             <label><input type="radio" name="orcapodq1" value="c"> Replacing penetration testers</label>
         </div>
         <div class="q" id="oq2">
@@ -362,6 +512,24 @@ body {
             <label><input type="radio" name="orcapodq5" value="b"> That project's own figure; label it "per the project's README"</label>
             <label><input type="radio" name="orcapodq5" value="c"> An independent audit</label>
         </div>
+        <div class="q" id="oq6">
+            <p>6. What is the anchor pod deal?</p>
+            <label><input type="radio" name="orcapodq6" value="a"> Cyber 500 at $500 a month</label>
+            <label><input type="radio" name="orcapodq6" value="b"> Cyber 2500 Ultra, $30,000 a year list, $25,500 billed yearly, average deal $30K</label>
+            <label><input type="radio" name="orcapodq6" value="c"> Cyber 1500 Max at $1,500 a month</label>
+        </div>
+        <div class="q" id="oq7">
+            <p>7. How do you use the Microsoft anchor?</p>
+            <label><input type="radio" name="orcapodq7" value="a"> Lead every cold email with it</label>
+            <label><input type="radio" name="orcapodq7" value="b"> Conversation proof of urgency: "moved with urgency to get access," no invented specifics, check with Jaccob before it goes in writing</label>
+            <label><input type="radio" name="orcapodq7" value="c"> Never mention it</label>
+        </div>
+        <div class="q" id="oq8">
+            <p>8. What is the pod-first motion?</p>
+            <label><input type="radio" name="orcapodq8" value="a"> Lead every cyber conversation with the pod; it has the highest PMF and demand, and the gateway and Shield expand later</label>
+            <label><input type="radio" name="orcapodq8" value="b"> Sell the gateway first, offer the pod as an add-on</label>
+            <label><input type="radio" name="orcapodq8" value="c"> Sell Shield first</label>
+        </div>
         <button type="button" onclick="orcapodGrade()">Grade me</button>
         <p class="score" id="orcapodScore"></p>
     </div>
@@ -373,14 +541,15 @@ body {
         <h2>Sources</h2>
         <ul>
             <li>Launch post, @OrcaRouter X, Nov 30 2026: x.com/orcarouter/status/2127352432405713156</li>
-            <li>Product page (source of truth): orcarouter.ai/pod, live Dec 2 2026</li>
+            <li>Product page (source of truth): orcarouter.ai/pod, verified Dec 10 2026</li>
             <li>Docs page (flag: still says "coming soon" while the site sells it): docs.orcarouter.ai/agent-infra/orcapod/overview</li>
             <li>AlphaSignal coverage, Nov 30 2026: alphasignal.ai (agent-hours, price lock, overflow, payload retention; Shield figures vendor-reported)</li>
             <li>Orca Shield launch release (PR Newswire): 87% attack-diversion, 83% poisoning-success, 5x attacker time, vendor-reported internal tests, label as ours and not independently reproduced</li>
             <li>Gateway and cyber pages for the umbrella framing: orcarouter.ai/cyber, orcarouter.ai/orcacyber-zero</li>
+            <li>Internal: Yi's pod-first recommendation (pods = highest PMF and demand), $30K average deal on the 2500 Ultra, Microsoft urgency anchor from Jaccob. Internal references; no invented specifics; check with Jaccob before the Microsoft name goes into external copy.</li>
         </ul>
         <p>Claim hygiene standing rules: quote the live pod page, label every figure (ours vs the project's own vs vendor-reported), never describe the catalog as unrestricted, and never promise what the worker containment details do not yet publish.</p>
-        <p><span class="badge">Build date: Dec 2, 2026</span></p>
+        <p><span class="badge">Build date: Dec 10, 2026</span></p>
     </div>
 </div>
 
@@ -388,7 +557,7 @@ body {
 
 <script>
 var topLevel = (function(id){
-    return (id === 'pitch' || id === 'what' || id === 'harnesses' || id === 'models' || id === 'pricing' || id === 'access' || id === 'sell' || id === 'objections' || id === 'quiz' || id === 'sources');
+    return (id === 'pitch' || id === 'playbook' || id === 'what' || id === 'harnesses' || id === 'models' || id === 'pricing' || id === 'access' || id === 'objections' || id === 'quiz' || id === 'sources');
 });
 function showTopTab(id){
     var sections = document.querySelectorAll('.section');
@@ -410,7 +579,7 @@ function showTopTab(id){
     }
 }
 function orcapodGrade(){
-    var answers = {orcapodq1: 'b', orcapodq2: 'b', orcapodq3: 'b', orcapodq4: 'b', orcapodq5: 'b'};
+    var answers = {orcapodq1: 'b', orcapodq2: 'b', orcapodq3: 'b', orcapodq4: 'b', orcapodq5: 'b', orcapodq6: 'b', orcapodq7: 'b', orcapodq8: 'a'};
     var score = 0;
     for (var name in answers){
         var radios = document.querySelectorAll('input[name="' + name + '"]');
@@ -419,7 +588,7 @@ function orcapodGrade(){
         }
     }
     var el = document.getElementById('orcapodScore');
-    if (el){ el.textContent = score + ' / 5 correct. ' + (score === 5 ? 'Ready to sell the pod.' : (score >= 3 ? 'Close. Re-read the access and claim hygiene sections.' : 'Re-read the page before a customer call.')); }
+    if (el){ el.textContent = score + ' / 8 correct. ' + (score === 8 ? 'Ready to sell the pod.' : (score >= 6 ? 'Close. Re-read the playbook and claim hygiene sections.' : 'Re-read the page before a customer call.')); }
 }
 </script>
 </body>
