@@ -124,6 +124,7 @@ body {
     <div class="nav-brand">OrcaPod Enablement</div>
     <a href="#" onclick="showTopTab('pitch'); return false;" id="nav-pitch">Pitch</a>
     <a href="#" onclick="showTopTab('playbook'); return false;" id="nav-playbook">Playbook</a>
+    <a href="#" onclick="showTopTab('book'); return false;" id="nav-book">Book the meeting</a>
     <a href="#" onclick="showTopTab('what'); return false;" id="nav-what">What it is</a>
     <a href="#" onclick="showTopTab('harnesses'); return false;" id="nav-harnesses">Harnesses</a>
     <a href="#" onclick="showTopTab('models'); return false;" id="nav-models">Models</a>
@@ -371,6 +372,75 @@ body {
     </div>
 </div>
 
+<!-- BOOK THE MEETING -->
+<div class="section" id="book">
+    <div class="card">
+        <h2>Messaging to book the meeting</h2>
+        <p>First touch starts a conversation, not a sale. The goal of the first message is one meeting, nothing else. Write like a person, sell the outcome, and ask one small question. These templates are tested shapes from working sales coaches: insight first, value first, and a real ask. They read at a high school level on purpose: short sentences, plain words, no jargon stacks.</p>
+    </div>
+    <div class="card">
+        <h2>The three shapes</h2>
+        <table>
+            <tr><th>Shape</th><th>What it does</th><th>Coach it comes from</th></tr>
+            <tr><td>Insight first</td><td>Open with something true about their situation, not about you. The insight does the persuading.</td><td>Modern outbound coaching: the message is about them, their risk, their gap. No product dump.</td></tr>
+            <tr><td>Value first</td><td>Give something useful before you ask for anything: a finding, a read, a one-liner they can use.</td><td>The give-before-you-ask school. The ask lands because the value already landed.</td></tr>
+            <tr><td>Urgency with proof</td><td>Fear framed with a proof point (Microsoft moved with urgency). Fear without proof is a scare; fear with proof is a reason to act.</td><td>Outcome selling: the buyer feels the cost of waiting, then sees the evidence.</td></tr>
+        </table>
+    </div>
+    <div class="card">
+        <h2>Template A: insight first (email or LinkedIn)</h2>
+        <div class="pitchbox">
+            <p><b>Subject: the gap in annual testing</b></p>
+            <p>Most teams find out about a bug during one test a year. Attackers test every day, and they are running AI agents now. The gap between a shipped vulnerability and a found one is where the breach happens.</p>
+            <p>We built a subscription that tests all year: the same offensive agents attackers use, in a sandbox, against your own stack.</p>
+            <p>When did your team last test? Happy to share how continuous testing changes that answer.</p>
+        </div>
+        <p><strong>Why it works:</strong> opens with their problem, not your features. The question is small and answerable. No pitch-slap, no "worth a look."</p>
+    </div>
+    <div class="card">
+        <h2>Template B: value first (email or LinkedIn)</h2>
+        <div class="pitchbox">
+            <p><b>Subject: quick read on your test coverage</b></p>
+            <p>If your last test was a year ago, three things changed since: your code, the attacker's tools, and the model behind them.</p>
+            <p>Here is a 2-minute read on how continuous testing covers all three: <link to the pod page or a one-pager>.</p>
+            <p>No strings. If it is useful, we can talk. If not, keep it.</p>
+        </div>
+        <p><strong>Why it works:</strong> gives before it asks. The ask is buried and honest. This is the give-before-you-ask shape coaches teach for first touches.</p>
+    </div>
+    <div class="card">
+        <h2>Template C: urgency with proof (for security teams)</h2>
+        <div class="pitchbox">
+            <p><b>Subject: what the best security teams are doing</b></p>
+            <p>Microsoft's security team moved with urgency to get access to a system like this. If one of the best security orgs on earth treats continuous testing as a race, the teams that test once a year are already behind.</p>
+            <p>Everyone is getting hacked. The question is whether you find the vulnerability before they do. The pod is a subscription, so you test all year, not once.</p>
+            <p>Open to a 15-minute look at how it works? Tuesday or Thursday works.</p>
+        </div>
+        <p><strong>Why it works:</strong> fear with proof, then a real ask with concrete days. The Microsoft anchor does the heavy lifting; the meeting is the only ask.</p>
+    </div>
+    <div class="card">
+        <h2>Template D: follow-up, once, short</h2>
+        <div class="pitchbox">
+            <p><b>Subject: the gap in annual testing (2)</b></p>
+            <p>Bumping this once. If continuous testing is on your list for this year, the 15 minutes is worth it. If it is not, no problem: the one-liner stands, find the vulnerability before they do.</p>
+        </div>
+        <p><strong>Why it works:</strong> one follow-up, short, no guilt. Coaches teach: follow up once with a reason, then stop. Guilt follow-ups kill the next attempt.</p>
+    </div>
+    <div class="card">
+        <h2>Do and don't</h2>
+        <table>
+            <tr><th>Do</th><th>Don't</th></tr>
+            <tr><td>Open with their situation, their gap, their risk.</td><td>Open with your feature list or plan names.</td></tr>
+            <tr><td>Ask one small question or one concrete next step.</td><td>Ask for the world: "worth a look?", "any interest?", multiple asks in one message.</td></tr>
+            <tr><td>Write short sentences, plain words, high school reading level.</td><td>Jargon stacks, vague claims, "leverage," "synergy," "best-in-class."</td></tr>
+            <tr><td>Use the fear frame with a proof point.</td><td>Pure fear with no proof. That is a scare, and security buyers smell it.</td></tr>
+            <tr><td>Follow up once, briefly, with a reason.</td><td>Follow up five times, or guilt-trip the silence.</td></tr>
+            <tr><td>Book the meeting. The first message has one job.</td><td>Try to close, sell, or educate in the first message.</td></tr>
+        </table>
+        <h3>Reading level check</h3>
+        <p>Every template above uses short sentences, common words, and one idea per line. Read them out loud: if a sentence needs a breath and a re-read, cut it. High school reading level is a feature, not a dumbing down. Busy security people skim; the message has to survive the skim.</p>
+    </div>
+</div>
+
 <!-- WHAT IT IS -->
 <div class="section" id="what">
     <div class="card">
@@ -615,7 +685,7 @@ body {
 
 <script>
 var topLevel = (function(id){
-    return (id === 'pitch' || id === 'playbook' || id === 'what' || id === 'harnesses' || id === 'models' || id === 'pricing' || id === 'access' || id === 'objections' || id === 'quiz' || id === 'sources');
+    return (id === 'pitch' || id === 'playbook' || id === 'book' || id === 'what' || id === 'harnesses' || id === 'models' || id === 'pricing' || id === 'access' || id === 'objections' || id === 'quiz' || id === 'sources');
 });
 function showTopTab(id){
     var sections = document.querySelectorAll('.section');
