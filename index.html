@@ -538,6 +538,18 @@ body {
             <tr><td>Hard limits</td><td>Overflow can be disabled, so requests pause until the allowance resets.</td></tr>
             <tr><td>Payloads</td><td>Plan-funded requests are exempt from payload capture by default unless a workspace admin enables request details (per AlphaSignal launch coverage; verify in plan terms before quoting).</td></tr>
         </table>
+        <h3>What $5,000 a month in credits actually buys (2500 Ultra)</h3>
+        <p>The credits spend at published model prices, so the answer is arithmetic, not marketing. Live OrcaCyber prices, $5,000 of credits:</p>
+        <table>
+            <tr><th>Model (live price in/out per 1M tokens)</th><th>Whole-repo passes (1M-token input)</th><th>80/20 mixed tokens per month</th></tr>
+            <tr><td>Zero 1.5, flagship ($3.00 / $7.50)</td><td>1,667</td><td>1.28B</td></tr>
+            <tr><td>Ultra 1.0, whole-repo scan ($5.00 / $10.00)</td><td>1,000</td><td>0.83B</td></tr>
+            <tr><td>K3.1 Pro ($2.00 / $5.00)</td><td>2,500</td><td>1.92B</td></tr>
+            <tr><td>Flash 1.0, cheap tier ($0.80 / $1.60)</td><td>6,250</td><td>5.21B</td></tr>
+            <tr><td>Qwen4 35B A3B, cheapest ($0.18 / $1.08)</td><td>27,778</td><td>13.89B</td></tr>
+        </table>
+        <p>The realistic constraint is not the monthly total, it is the windows: $2,000 per 5-hour window and $3,000 per week. A team that runs 6 workers with heavy 1M-context passes hits the window before the month. The monthly number exists so nobody has to count tokens; the plan is a workshop, and the credits are 2.4x the annual-billed monthly price.</p>
+        <p><strong>Claim hygiene:</strong> token math above is derived from published prices and holds as long as the model pages do. What no one can quote is findings-per-credit: harness runtime per finding is not published, so say "the credits buy X tokens of model usage" and let the demo show the findings. Re-verify prices against the live model pages before quoting.</p>
         <h3>Cost conversation</h3>
         <p>"You are not paying per token on the plan; you are paying per month for a contained workshop, and the model allowance inside the plan is worth more than the price. The 2500 Ultra is $30,000 a year list, $25,500 billed yearly, locked for 12 months. When you exceed the allowance it flows to your wallet at published prices, no markup. That is the zero-markup story applied to offensive work."</p>
     </div>
