@@ -157,7 +157,7 @@ body {
         <h2>The 30-second pitch</h2>
         <div class="pitchbox">
             <p><b>Everyone is getting hacked, and the attackers are not taking a year off.</b> Your annual pentest finds what was true the day you ran it. AI agents scan and exploit around the clock, and the gap between a shipped vulnerability and a found one is where the breach happens.</p>
-            <p><b>OrcaPod finds the vulnerabilities before they do.</b> 16 hosted pentesting and red team harnesses and 17 cyber models in sandboxed cloud workers, zero local setup, verified-domain scope, authorized engagements only. You launch a harness, get a signed expiring link, and stop the worker when you are done. From $500 a month, price locked 12 months, overflow billed at published prices with no markup. Microsoft's security team moved with urgency to get access; if one of the best security orgs on earth treats this as urgent, so should you.</p>
+            <p><b>OrcaPod is a subscription, so you pentest all year, not once a year.</b> It finds the vulnerabilities before they do. 16 hosted pentesting and red team harnesses and 17 cyber models in sandboxed cloud workers, zero local setup, verified-domain scope, authorized engagements only. You launch a harness, get a signed expiring link, and stop the worker when you are done. From $500 a month, price locked 12 months, overflow billed at published prices with no markup. Microsoft's security team moved with urgency to get access; if one of the best security orgs on earth treats this as urgent, so should you.</p>
         </div>
         <p class="quote">"Open source doesn't mean safe. Self-hosted doesn't mean secure. Sandboxing should be the default, not an afterthought."</p>
     </div>
@@ -173,6 +173,7 @@ body {
         <h2>Why this exists</h2>
         <ul>
             <li>Annual testing is point-in-time. Attackers test every day, and they are running AI agents now. The pod runs the red team continuously.</li>
+            <li>Annual is a time thing. A pentest is an event with a start and an end; a subscription is a state that never stops. If you ship software year-round, your attack surface changes year-round, and an annual snapshot misses all of it.</li>
             <li>Offsec agents run with broad network access and sensitive credentials. A compromised package inherits the privileges of the process that loads it, a direct path into the operator's environment.</li>
             <li>In our own production test, ARTEX retrieved /.env and /.git/config within five minutes; both requests returned HTTP 200, and the exposed content included credentials. ARTEX and CyberStrikeAI were taken down; backdoors have turned up in open-source offsec tooling.</li>
             <li>Reducing supply-chain risk is the story, not the feature list. The sandbox is the product.</li>
@@ -203,6 +204,7 @@ body {
             <tr><td>Pentest firms and red teams</td><td>Continuous testing without the laptop risk; throughput per senior hour; harnesses they already know, hosted.</td></tr>
             <tr><td>MSSPs and consultancies</td><td>White-label offensive capability on the same plan; sell engagements at 1/8 the model cost.</td></tr>
             <tr><td>Enterprise security teams (CISO/AppSec)</td><td>Find P0/P1 before attackers do; the Microsoft urgency anchor; annual pentest is not enough.</td></tr>
+            <tr><td>Product and dev companies (building or shipping software)</td><td>They are constantly developing, so they need to constantly pentest. Every release is a new attack surface; the pod tests in the dev loop, not once a year.</td></tr>
             <tr><td>Bug bounty platforms</td><td>Validated findings at machine speed, reproduced before human review, inside authorized scope.</td></tr>
             <tr><td>Bug bounty hunters (individual)</td><td>Self-serve with verification; the cyber catalog and the harness culture; a hunt-ready workshop under their own scope.</td></tr>
             <tr><td>Security researchers / CTF teams</td><td>The cyber catalog and the harness culture; the CTF and community gate.</td></tr>
@@ -263,6 +265,7 @@ body {
             <tr><td>They stop coming</td><td>Continuous scanning finds P0/P1 before exploitation; the hole is not there when they arrive.</td></tr>
             <tr><td>We are harder to hit than everyone else</td><td>Offensive agents run against your own stack; you see what attackers would see, first.</td></tr>
             <tr><td>No more annual-test surprise</td><td>Testing is continuous, not point-in-time; the gap between shipped and found closes.</td></tr>
+            <tr><td>Every release gets tested</td><td>A subscription, not an event: pentest all year, as the code ships, in the dev loop.</td></tr>
             <tr><td>Senior hours go to findings, not setup</td><td>16 hosted harnesses, zero installation, sandboxed workers.</td></tr>
             <tr><td>The economics work</td><td>MSSPs white-label at 1/8 the model cost; the 2500 Ultra is $30K list, $25,500 billed yearly.</td></tr>
         </table>
@@ -494,7 +497,7 @@ body {
         <h2>Objections</h2>
         <table>
             <tr><th>They say</th><th>We say</th></tr>
-            <tr><td>"We already get pentested annually."</td><td>"That test is point-in-time: it found what was true the day you ran it. Attackers test every day, and they are running AI agents now. The pod runs the red team continuously, under a verified-domain scope. Microsoft's security team moved with urgency to get access; the best security orgs on earth treat this as a race."</td></tr>
+            <tr><td>"We already get pentested annually."</td><td>"That test is an event: it found what was true on the days you ran it, and it is already stale. Attackers test every day, and they are running AI agents now. The pod is a subscription, so you pentest all year: every release, every change, tested as it ships, not once a year. Microsoft's security team moved with urgency to get access; the best security orgs on earth treat this as a race."</td></tr>
             <tr><td>"Our agents are free, we run them locally."</td><td>"The laptop is the attack surface. A compromised package inherits your credentials, your source, your network. ARTEX and CyberStrikeAI were taken down, and backdoors have turned up in OSS offsec tooling. Sandboxing should be the default, not an afterthought."</td></tr>
             <tr><td>"We self-host everything."</td><td>"Self-hosted doesn't mean secure. Someone owns the dependencies, the images, and the re-builds. The pod moves that surface to an isolated worker you start and stop, and you can connect your own tools if you want them."</td></tr>
             <tr><td>"$30,000 a year is a lot."</td><td>"It is $2,500 a month, and the plan carries $5,000 of model usage inside it every month. Annual billing takes it to $25,500, locked for 12 months, with zero-markup overflow. Compare it to the senior hours it replaces and the breach it exists to prevent."</td></tr>
@@ -579,6 +582,12 @@ body {
             <label><input type="radio" name="orcapodq10" value="b"> To sell the outcome: they stop coming, we are harder to hit, no annual-test surprise. Then prove it with the mechanism and the labeled numbers</label>
             <label><input type="radio" name="orcapodq10" value="c"> Skip it; buyers only want features and specs</label>
         </div>
+        <div class="q" id="oq11">
+            <p>11. Why is the pod a subscription and not an event?</p>
+            <label><input type="radio" name="orcapodq11" value="a"> Subscriptions are easier to bill annually</label>
+            <label><input type="radio" name="orcapodq11" value="b"> An annual pentest is a point-in-time event and goes stale; the pod is a state that never stops, so every release and every change gets tested all year</label>
+            <label><input type="radio" name="orcapodq11" value="c"> There is no difference; it is just pricing</label>
+        </div>
         <button type="button" onclick="orcapodGrade()">Grade me</button>
         <p class="score" id="orcapodScore"></p>
     </div>
@@ -628,7 +637,7 @@ function showTopTab(id){
     }
 }
 function orcapodGrade(){
-    var answers = {orcapodq1: 'b', orcapodq2: 'b', orcapodq3: 'b', orcapodq4: 'b', orcapodq5: 'b', orcapodq6: 'b', orcapodq7: 'b', orcapodq8: 'a', orcapodq9: 'b', orcapodq10: 'b'};
+    var answers = {orcapodq1: 'b', orcapodq2: 'b', orcapodq3: 'b', orcapodq4: 'b', orcapodq5: 'b', orcapodq6: 'b', orcapodq7: 'b', orcapodq8: 'a', orcapodq9: 'b', orcapodq10: 'b', orcapodq11: 'b'};
     var score = 0;
     for (var name in answers){
         var radios = document.querySelectorAll('input[name="' + name + '"]');
@@ -637,7 +646,7 @@ function orcapodGrade(){
         }
     }
     var el = document.getElementById('orcapodScore');
-    if (el){ el.textContent = score + ' / 10 correct. ' + (score === 10 ? 'Ready to sell the pod.' : (score >= 8 ? 'Close. Re-read the playbook and claim hygiene sections.' : 'Re-read the page before a customer call.')); }
+    if (el){ el.textContent = score + ' / 11 correct. ' + (score === 11 ? 'Ready to sell the pod.' : (score >= 9 ? 'Close. Re-read the playbook and claim hygiene sections.' : 'Re-read the page before a customer call.')); }
 }
 </script>
 </body>
